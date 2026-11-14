@@ -9,6 +9,7 @@ All notable changes to Lumen will be documented in this file.
 - **Upgrade:** everyone is logged out of the web UI once; `flask erase-entity` takes a user UUID and `flask reassign-model` takes model names (#560)
 - The usage page shows request and token totals in human-readable form, like the profile page. (#579)
 - Tests now fail on any warning, and CI enforces at least 90% line coverage per file for Lumen and the monitor (#557)
+- Add `GET /v1/me`, returning the signed-in user's profile and per-model usage for a UTC calendar month (default: current; `?period=all` for lifetime) as JSON via the session or a personal API key; project and OAuth-issued keys are refused. (#72)
 - The monitor's model detail page charts the cached-input and cache-write prices over time, with the models.dev comparison band where providers publish cache prices. (#510)
 - The Models page links to LLMHub for launching models that are not listed, when `app.llmhub_url` is set (editable in the admin config editor). (#233)
 - Configure a separate cached-input token price per model; unset rates use the normal input price, while zero is free. The rate is published on `/v1/models` and written into the generated OpenCode config (`cost.cache.read`/`write`) so cache-aware clients bill the same figure. `/connect` now offers that config as `opencode.jsonc`: its `cache` block always states both rates, filling an unset one with the input price and explaining why, because OpenCode bills an omitted cache price as free. (#66)
