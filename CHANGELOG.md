@@ -6,6 +6,12 @@ All notable changes to Lumen will be documented in this file.
 
 - **Behaviour change:** `/v1` chat, completions, messages and audio requests now share one per-key rate-limit budget instead of one each; `count_tokens` keeps its own (#601)
 - Docs: fix small inaccuracies in the Anthropic guide, API reference, README, hot-reload table, chart values, favicon route and LLMHub text. (#613)
+- API keys with non-ASCII characters, or a non-ASCII monitor token, no longer cause a 500. (#609)
+- Anthropic image blocks accept only `http://` and `https://` URLs. (#609)
+- Client-supplied text in refused Anthropic requests is escaped in the log. (#609)
+- `app.llmhub_url` and `app.github_url` must be http(s) URLs. (#609)
+- Model notices and acknowledgement messages are sanitised. (#609)
+- `lumen.sh` no longer puts the API key on the jq command line. (#609)
 - `flask erase-entity` also takes the user's email (matched ignoring case, interactive only); an email that matches no user or several users fails without erasing anything. (#587)
 - Users, projects, groups, API keys, conversations and OAuth requests are addressed by random UUIDs instead of sequential database ids; models by name; click an avatar to copy its ID (#560)
 - **Upgrade:** everyone is logged out of the web UI once; `flask erase-entity` takes a user UUID and `flask reassign-model` takes model names (#560)
