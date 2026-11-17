@@ -4,6 +4,7 @@ All notable changes to Lumen will be documented in this file.
 
 ## [Unreleased]
 
+- `/v1/messages` reports `input_tokens` without cached tokens and adds `cache_read_input_tokens` / `cache_creation_input_tokens`; browsers can call it with the Anthropic SDK; a malformed upstream token count is logged (#608)
 - **Behaviour change:** `/v1` chat, completions, messages and audio requests now share one per-key rate-limit budget instead of one each; `count_tokens` keeps its own (#601)
 - `flask erase-entity` also takes the user's email (matched ignoring case, interactive only); an email that matches no user or several users fails without erasing anything. (#587)
 - Users, projects, groups, API keys, conversations and OAuth requests are addressed by random UUIDs instead of sequential database ids; models by name; click an avatar to copy its ID (#560)
